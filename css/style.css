@@ -112,6 +112,7 @@ main{max-width:720px;margin:0 auto;padding:14px 12px 8px}
 .lib-row .kws{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
 .lib-row .kws i{font-style:normal;font-size:11px;background:#eef2ff;color:#3730a3;border-radius:5px;padding:1px 7px}
 .attribution{max-width:720px;margin:14px auto 0;padding:0 14px;font-size:12px;color:var(--sub);text-align:center}
+.visits{max-width:720px;margin:4px auto 0;padding:0 14px;font-size:12px;color:var(--sub);text-align:center}
 
 /* ===== 筛选结果条 ===== */
 .filter-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--card);
