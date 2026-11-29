@@ -1,0 +1,18 @@
+{
+  "name": "shilun-sucai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "时论 · 高中生议论文时事素材库（每日更新）",
+  "scripts": {
+    "serve": "node scripts/dev/serve.mjs",
+    "update": "node scripts/data/update.mjs",
+    "add-day": "node scripts/data/add-day.mjs",
+    "import-gh": "node scripts/data/import-gh.mjs",
+    "tag-themes": "node scripts/data/tag-themes.mjs",
+    "test": "node scripts/dev/test-ui.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}
