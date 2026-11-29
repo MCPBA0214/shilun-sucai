@@ -1,2 +1,7 @@
 node_modules/
 .cache/
+promo/*.mp4
+promo/*.wav
+promo/*.mp3
+promo/list.txt
+promo/frames/
