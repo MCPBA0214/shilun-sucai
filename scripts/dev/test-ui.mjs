@@ -65,6 +65,7 @@ check("日期页签", $$("#dayTabs .day-tab").length === DATA.days.length + 1,
 check("高频主题统计渲染", $("#keywordCloud").children.length > 0,
   `${$("#keywordCloud").children.length} 个主题词`);
 check("底部建议栏已删除", !document.body.textContent.includes("素材使用五步法"));
+check("页面标注 3天一更新", $(".hero-tip").textContent.includes("3天一更新") && $("#libBtn").textContent.trim() === "名言库");
 
 /* ---------- 搜索 ---------- */
 const si = $("#searchInput");
