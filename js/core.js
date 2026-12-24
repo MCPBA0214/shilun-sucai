@@ -55,8 +55,8 @@ window.ShilunCore = (function () {
       if (navigator.clipboard && window.isSecureContext !== false) {
         await navigator.clipboard.writeText(text);
       } else { fallbackCopy(text); }
-      toast("已复制到剪贴板 ✅");
-    } catch { fallbackCopy(text); toast("已复制到剪贴板 ✅"); }
+      toast("已复制");
+    } catch { fallbackCopy(text); toast("已复制"); }
   }
   function fallbackCopy(text) {
     const ta = document.createElement("textarea");
@@ -91,15 +91,15 @@ window.ShilunCore = (function () {
   function materialCard(it) {
     const ex = it.extension || {};
     const L = [];
-    L.push("【主题】" + (ex.essayTopics || it.keywords || []).join(" / "));
+    L.push("【话题】" + (ex.essayTopics || it.keywords || []).join(" / "));
     L.push("【日期】" + it.date);
     L.push("【事件】" + it.title + "（" + it.source + "）");
     L.push("【关键词】" + (it.keywords || []).join("、"));
-    L.push("【时事概括】" + it.summary);
-    if (ex.angles && ex.angles.length) L.push("【观点角度】\n" + ex.angles.map((x) => "· " + x).join("\n"));
-    if (ex.arguments && ex.arguments.length) L.push("【可用论据】\n" + ex.arguments.map((x) => "· " + x).join("\n"));
-    if (ex.quotes && ex.quotes.length) L.push("【名言金句】\n" + ex.quotes.join("\n"));
-    if (ex.questions && ex.questions.length) L.push("【思考题】\n" + ex.questions.map((x) => "· " + x).join("\n"));
+    L.push("【概括】" + it.summary);
+    if (ex.angles && ex.angles.length) L.push("【观点】\n" + ex.angles.map((x) => "· " + x).join("\n"));
+    if (ex.arguments && ex.arguments.length) L.push("【论据】\n" + ex.arguments.map((x) => "· " + x).join("\n"));
+    if (ex.quotes && ex.quotes.length) L.push("【名言】\n" + ex.quotes.join("\n"));
+    if (ex.questions && ex.questions.length) L.push("【思考】\n" + ex.questions.map((x) => "· " + x).join("\n"));
     L.push("【来源】" + it.url);
     return L.join("\n");
   }

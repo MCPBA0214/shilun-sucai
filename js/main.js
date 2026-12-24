@@ -36,7 +36,7 @@
     if (Core.state.favOnly && Core.favs.size) {
       Core.toast("正在显示收藏素材");
     } else if (Core.state.favOnly && !Core.favs.size) {
-      Core.toast("还没有收藏，点卡片右下角“☆ 收藏”试试");
+      Core.toast("还没有收藏，点卡片上的“收藏”");
     }
   });
   $("#libBtn").addEventListener("click", () => {
@@ -52,7 +52,7 @@
   $("#shuffleBtn").addEventListener("click", () => {
     $("#libInput").value = "";
     LibView.render();
-    Core.toast("已换一批 🎲");
+    Core.toast("已换一批");
   });
 
   /* ---------- 回到顶部 ---------- */

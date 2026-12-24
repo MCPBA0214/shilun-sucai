@@ -10,9 +10,8 @@ window.ShilunViews = (function () {
     const el = $("#statsBar");
     const scope = state.favOnly ? Core.favs.size : Core.allItems.length;
     el.innerHTML = `
-      <div class="stat"><b>${Core.days.length}</b><span>天精选</span></div>
       <div class="stat"><b>${scope}</b><span>条素材</span></div>
-      <div class="stat"><b>${Core.favs.size}</b><span>已收藏</span></div>
+      <div class="stat"><b>${Core.days.length}</b><span>期</span></div>
       <div class="stat"><b>${ShilunConfig.CATS.length}</b><span>个领域</span></div>`;
     $("#favCount").textContent = Core.favs.size;
     $("#favBtn").classList.toggle("on", state.favOnly);
@@ -81,13 +80,12 @@ window.ShilunViews = (function () {
   /* ---------- 日期页签 ---------- */
   function renderDayTabs() {
     const el = $("#dayTabs");
-    const today = new Date().toISOString().slice(0, 10);
     el.innerHTML = `
       <button class="day-tab${state.day === null ? " on" : ""}" data-day="">
         <b>全部日期</b><span>${Core.allItems.length} 条素材</span>
       </button>` +
       Core.days.map((d) => {
-        const badge = d.date === today ? '<span class="n">今日</span>' : "";
+        const badge = d === Core.days[0] ? '<span class="n">最新</span>' : "";
         return `<button class="day-tab${state.day === d.date ? " on" : ""}" data-day="${d.date}">
           <b>${d.date.slice(5).replace("-", "/")}${badge}</b><span>${d.weekday} · ${d.items.length} 条</span>
         </button>`;
@@ -132,18 +130,18 @@ window.ShilunViews = (function () {
       </div>
       <div class="kw-row">${(it.keywords || []).map((k) => `<span class="tag">${esc(k)}</span>`).join("")}</div>
       <div class="card-body">
-        <div class="blk"><div class="blk-label">时事概括</div><p>${esc(it.summary)}</p></div>
-        ${ex.angles && ex.angles.length ? `<div class="blk"><div class="blk-label">话题延伸 · 观点角度</div><ul>${ex.angles.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>` : ""}
-        ${ex.arguments && ex.arguments.length ? `<div class="blk"><div class="blk-label">可用论据</div><ul>${ex.arguments.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>` : ""}
-        ${ex.quotes && ex.quotes.length ? `<div class="blk"><div class="blk-label">名言金句</div><ul>${ex.quotes.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>` : ""}
-        ${ex.questions && ex.questions.length ? `<div class="blk"><div class="blk-label">思考题</div>${ex.questions.map((a) => `<div class="q-item">${esc(a)}</div>`).join("")}</div>` : ""}
-        ${topics.length ? `<div class="blk"><div class="blk-label">适用作文话题</div><div class="kw-row" style="padding:0">${topics.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>` : ""}
+        <div class="blk"><div class="blk-label">概括</div><p>${esc(it.summary)}</p></div>
+        ${ex.angles && ex.angles.length ? `<div class="blk"><div class="blk-label">观点</div><ul>${ex.angles.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>` : ""}
+        ${ex.arguments && ex.arguments.length ? `<div class="blk"><div class="blk-label">论据</div><ul>${ex.arguments.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>` : ""}
+        ${ex.quotes && ex.quotes.length ? `<div class="blk"><div class="blk-label">名言</div><ul>${ex.quotes.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>` : ""}
+        ${ex.questions && ex.questions.length ? `<div class="blk"><div class="blk-label">思考</div>${ex.questions.map((a) => `<div class="q-item">${esc(a)}</div>`).join("")}</div>` : ""}
+        ${topics.length ? `<div class="blk"><div class="blk-label">话题</div><div class="kw-row" style="padding:0">${topics.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>` : ""}
       </div>
       <div class="card-foot">
         <span class="src">${esc(it.date.slice(5).replace("-", "月") + "日")} · ${esc(it.source)}</span>
-        <a class="btn copy" href="${esc(it.url)}" target="_blank" rel="noopener">查看原文 ↗</a>
-        <button class="btn fav${isFav ? " on" : ""}" data-act="fav">${isFav ? "★ 已收藏" : "☆ 收藏"}</button>
-        <button class="btn copy" data-act="copy">📋 复制素材卡</button>
+        <a class="btn copy" href="${esc(it.url)}" target="_blank" rel="noopener">原文</a>
+        <button class="btn fav${isFav ? " on" : ""}" data-act="fav">${isFav ? "已收藏" : "收藏"}</button>
+        <button class="btn copy" data-act="copy">复制</button>
       </div>
     </article>`;
   }
@@ -161,10 +159,10 @@ window.ShilunViews = (function () {
         const on = Core.isFav(id);
         // 就地更新按钮与统计，不重绘列表 → 保留滚动位置
         b.classList.toggle("on", on);
-        b.textContent = on ? "★ 已收藏" : "☆ 收藏";
+        b.textContent = on ? "已收藏" : "收藏";
         renderStats();
         if (Core.state.favOnly && !on) renderCards(); // 收藏视图里取消收藏后移除该卡
-        Core.toast(on ? "已收藏 ⭐" : "已取消收藏");
+        Core.toast(on ? "已收藏" : "已取消收藏");
       });
     });
     el.querySelectorAll("[data-act='copy']").forEach((b) => {

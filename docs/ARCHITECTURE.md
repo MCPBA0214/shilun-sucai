@@ -10,7 +10,7 @@
 |---|---|---|
 | `config.js` | 全局配置：领域分类 CATS、收藏存储键 | 无 |
 | `themes.js` | **主题词表**：12 个主题标签（科技自立/生态长跑/传统文化/诚信守诺/匠心精神/青年返乡/数字科技/开放共赢/法治公平/教育/体育精神/创新实干）+ 各自的触发词；前端渲染主题筛选行，Node 打标脚本共用 | 无 |
-| `data.js` | **每日素材数据（唯一数据源）**：日期 → 素材列表，每条含关键词/时事概括/话题延伸/来源链接；由数据管线脚本生成/合并 | 无 |
+| `data.js` | **素材数据（唯一数据源）**：日期 → 素材列表，每条含关键词/时事概括/话题延伸/来源链接；由数据管线脚本生成/合并 | 无 |
 | `libs.js` | 名言金句库（607 条）+ 热点事例库（1093 条），`import-gh.mjs` 生成，来源 composition-assistant（MIT） | 无 |
 | `core.js` | 核心模块（`ShilunCore`）：全局状态、收藏持久化、复制到剪贴板、素材卡文本生成、多条件筛选（搜索/分类/主题/日期/收藏） | config |
 | `views.js` | 新闻视图渲染（`ShilunViews`）：统计条、分类筛选、**主题筛选**、日期页签、高频主题云、素材卡列表 | core, themes |
@@ -22,9 +22,9 @@
 | 文件 | 功能 | 触发时机 |
 |---|---|---|
 | `lib.mjs` | 共享工具：读写 data.js、按天/按条合并、**加载主题词表与自动打标** | 被其他脚本 import |
-| `import-gh.mjs` | GitHub 开源素材导入：同步 goodnews-database（新闻）+ composition-assistant（名言/事例）→ 生成 libs.js 并入库，**自动打主题标签**、随附 MIT 许可 | 每日更新第 1 步 / `npm run import-gh` |
+| `import-gh.mjs` | GitHub 开源素材导入：同步 goodnews-database（新闻）+ composition-assistant（名言/事例）→ 生成 libs.js 并入库，**自动打主题标签**、随附 MIT 许可 | 更新时第 1 步 / `npm run import-gh` |
 | `tag-themes.mjs` | 给 data.js 全部素材**重算主题关键词**（幂等，词表调整后可自愈） | 入库后 / `npm run tag-themes` |
-| `add-day.mjs` | 把一天素材（day.json）合并进 data.js | 手动 / 每日更新第 4 步 |
+| `add-day.mjs` | 把一天素材（day.json）合并进 data.js | 手动 / 更新时第 4 步 |
 | `update.mjs` | RSS 采集 + 可选 DeepSeek AI 润色（兜底路径） | `npm run update` |
 
 ## 开发工具（scripts/dev/）
@@ -49,4 +49,4 @@ composition-assistant ──────import-gh.mjs──► js/libs.js ─►
 
 - `js/data.js`、`js/libs.js`、`js/themes.js` 均带 `module.exports` 兼容行，浏览器与 Node 共用。
 - 素材关键词 = 人工关键词 + 自动主题标签（主题标签永远追加在末尾，重算时先剥离旧标签）。
-- 定时子代理每天 07:00：同步仓库 → 选题写 day.json → add-day 入库 → tag-themes 打标 → 同步手机副本。
+- 定时子代理每 3 天 07:00：同步仓库 → 选题写 day.json → add-day 入库 → tag-themes 打标 → 同步手机副本。
