@@ -49,4 +49,4 @@ composition-assistant ──────import-gh.mjs──► js/libs.js ─►
 
 - `js/data.js`、`js/libs.js`、`js/themes.js` 均带 `module.exports` 兼容行，浏览器与 Node 共用。
 - 素材关键词 = 人工关键词 + 自动主题标签（主题标签永远追加在末尾，重算时先剥离旧标签）。
-- 定时子代理每 3 天 07:00：同步仓库 → 选题写 day.json → add-day 入库 → tag-themes 打标 → 同步手机副本。
+- 定时子代理每月 1 日、16 日 07:00：同步仓库 → 选题写 day.json → add-day 入库 → tag-themes 打标 → 同步手机副本。
